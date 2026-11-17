@@ -1,0 +1,41 @@
+# Build outputs (CMake and Make)
+build/
+Build/
+Debug/
+Release/
+*.elf
+*.bin
+*.hex
+*.map
+*.lst
+*.o
+*.d
+*.su
+*.cyclo
+
+# CMake generated files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+*.ninja
+.ninja_deps
+.ninja_log
+
+# STM32CubeMX temporary metadata
+.mxproject
+*.bak
+
+# VS Code local caches (keep launch.json and tasks.json tracked!)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.vscode/ipch/
+*.code-workspace
+
+# OS junk files
+.DS_Store
+Thumbs.db
+
