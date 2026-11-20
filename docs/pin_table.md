@@ -31,8 +31,8 @@ title: ePaper Pin Table
 - NSS: software (CS driven by a GPIO pin)
 
 ## Checks before power
-- [ ] VCC to GND not shorted
-- [ ] Display VCC goes to 3V3, not 5V
+- [x] VCC to GND not shorted
+- [x] Display VCC goes to 3V3, not 5V
 
 [REF1]: [[F767ZI/UM1974.pdf#page=33]]
 [REF2]: [[F767ZI/UM1974.pdf#page=61]] 

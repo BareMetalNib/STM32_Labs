@@ -126,7 +126,7 @@ int main(void)
   MX_USB_OTG_FS_PCD_Init();
   MX_SPI1_Init();
   /* USER CODE BEGIN 2 */
-
+  GPIOD->BSRR = GPIO_BSRR_BR14; // Turn off LD4 (PD14)
   /* USER CODE END 2 */
 
   /* Infinite loop */
