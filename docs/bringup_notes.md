@@ -59,11 +59,11 @@ Tested with board powered off between wire moves
 ## Contention Analysis
 
 Data Sheet Limits:
-* [[DS_stm32f767zi.pdf#page=108|p.108 Table 15: Current Characteristics]]
+* [[DSF767ZI.pdf#page=108|p.108 Table 15: Current Characteristics]]
 * IO Pins have a max of 25 mA
 
 Switch Resistance:
-* [[DS_stm32f767zi.pdf#page=159|p.159 Table 67: Output Voltage Characteristics]]
+* [[DSF767ZI.pdf#page=159|p.159 Table 67: Output Voltage Characteristics]]
 *  V<sub>OL</sub>
 	* I<sub>IO</sub> = 20 mA
 		* 2.7 V ≤ V<sub>DD</sub> ≤ 3.6 V
