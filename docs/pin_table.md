@@ -33,6 +33,7 @@ title: ePaper Pin Table
 ## Checks before power
 - [x] VCC to GND not shorted
 - [x] Display VCC goes to 3V3, not 5V
+	* Display has a VCC Max of 4 V
 
 [REF1]: [[F767ZI/UM1974.pdf#page=33]]
 [REF2]: [[F767ZI/UM1974.pdf#page=61]] 
