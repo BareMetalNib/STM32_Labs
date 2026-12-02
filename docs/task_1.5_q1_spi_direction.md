@@ -1,5 +1,7 @@
 ---
-title: Lab note, Task 1.5 Q1: SPI1 direction
+title: Lab note
+Task: 1.5 Q1
+Name: SPI1 direction
 ---
 
 # Task 1.5, Q1: SPI1 direction
