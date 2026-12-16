@@ -16,14 +16,16 @@ title: ePaper Pin Table
 
 | Display | Function         | Nucleo | Zio              | Why                            | Continuity | BreadB |
 | ------- | ---------------- | ------ | ---------------- | ------------------------------ | ---------- | ------ |
-| VCC     | 3.3 V power      | 3V3    | CN8 pin 7        | Only Zio 3.3v                  | [x]        | 24a e  |
-| GND     | Ground           | GND    | CN8 pin 11       | Same Zio Block                 | [x]        | 20a e  |
-| DIN     | SPI1_MOSI (AF5)  | PB5    | CN7 pin 13 (D22) | Marked MOSI<br>No ETH Conflict | [x]        | 12a e  |
-| CLK     | SPI1_SCK (AF5)   | PA5    | CN7 pin 10 (D13) | Same Block<br>Marked SCK       | [x]        | 09a e  |
-| CS      | GPIO Output High | PD14   | CN7 pin 16 (D10) | Free per [REF2]                | [x]        | 07a e  |
-| DC      | GPIO Output High | PF13   | CN10 pin 2 (D7)  | Free per [REF2]                | [x]        | 05a e  |
-| RST     | GPIO Output High | PE9    | CN10 pin 4 (D6)  | Free per [REF2]                | [x]        | 03a e  |
-| BUSY    | GPIO Input       | PF12   | CN7 pin 20 (D8)  | Free per [REF2]                | [x]        | 01a e  |
+| VCC     | 3.3 V power      | 3V3    | CN8 pin 7        | Only Zio 3.3v                  | [x]        | 8      |
+| GND     | Ground           | GND    | CN8 pin 11       | Same Zio Block                 | [x]        | 7      |
+| DIN     | SPI1_MOSI (AF5)  | PB5    | CN7 pin 13 (D22) | Marked MOSI<br>No ETH Conflict | [x]        | 6      |
+| CLK     | SPI1_SCK (AF5)   | PA5    | CN7 pin 10 (D13) | Same Block<br>Marked SCK       | [x]        | 5      |
+| CS      | GPIO Output High | PD14   | CN7 pin 16 (D10) | Free per [REF2]                | [x]        | 4      |
+| DC      | GPIO Output High | PF13   | CN10 pin 2 (D7)  | Free per [REF2]                | [x]        | 3      |
+| RST     | GPIO Output High | PE9    | CN10 pin 4 (D6)  | Free per [REF2]                | [x]        | 2      |
+| BUSY    | GPIO Input       | PF12   | CN7 pin 20 (D8)  | Free per [REF2]                | [x]        | 1      |
+
+BreadB: row number. Nucleo wire in column `a`, jumper `e` to `f` across the center gap, ePaper wire in column `j`.
 
 ## SPI1 settings
 - Transmit Only Master, 8-bit, MSB first, CPOL low, CPHA 1 edge (mode 0)

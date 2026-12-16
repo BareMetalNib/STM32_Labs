@@ -209,19 +209,19 @@ void HAL_SPI_MspInit(SPI_HandleTypeDef* hspi)
     PA5     ------> SPI1_SCK
     PB5     ------> SPI1_MOSI
     */
-    GPIO_InitStruct.Pin = EP_CLK_Pin;
+    GPIO_InitStruct.Pin = EPD_CLK_Pin;
     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
     GPIO_InitStruct.Pull = GPIO_NOPULL;
     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
     GPIO_InitStruct.Alternate = GPIO_AF5_SPI1;
-    HAL_GPIO_Init(EP_CLK_GPIO_Port, &GPIO_InitStruct);
+    HAL_GPIO_Init(EPD_CLK_GPIO_Port, &GPIO_InitStruct);
 
-    GPIO_InitStruct.Pin = EP_DIN_Pin;
+    GPIO_InitStruct.Pin = EPD_DIN_Pin;
     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
     GPIO_InitStruct.Pull = GPIO_NOPULL;
     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
     GPIO_InitStruct.Alternate = GPIO_AF5_SPI1;
-    HAL_GPIO_Init(EP_DIN_GPIO_Port, &GPIO_InitStruct);
+    HAL_GPIO_Init(EPD_DIN_GPIO_Port, &GPIO_InitStruct);
 
     /* USER CODE BEGIN SPI1_MspInit 1 */
 
@@ -251,9 +251,9 @@ void HAL_SPI_MspDeInit(SPI_HandleTypeDef* hspi)
     PA5     ------> SPI1_SCK
     PB5     ------> SPI1_MOSI
     */
-    HAL_GPIO_DeInit(EP_CLK_GPIO_Port, EP_CLK_Pin);
+    HAL_GPIO_DeInit(EPD_CLK_GPIO_Port, EPD_CLK_Pin);
 
-    HAL_GPIO_DeInit(EP_DIN_GPIO_Port, EP_DIN_Pin);
+    HAL_GPIO_DeInit(EPD_DIN_GPIO_Port, EPD_DIN_Pin);
 
     /* USER CODE BEGIN SPI1_MspDeInit 1 */
 

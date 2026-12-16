@@ -67,8 +67,8 @@ void Error_Handler(void);
 #define RMII_REF_CLK_GPIO_Port GPIOA
 #define RMII_MDIO_Pin GPIO_PIN_2
 #define RMII_MDIO_GPIO_Port GPIOA
-#define EP_CLK_Pin GPIO_PIN_5
-#define EP_CLK_GPIO_Port GPIOA
+#define EPD_CLK_Pin GPIO_PIN_5
+#define EPD_CLK_GPIO_Port GPIOA
 #define RMII_CRS_DV_Pin GPIO_PIN_7
 #define RMII_CRS_DV_GPIO_Port GPIOA
 #define RMII_RXD0_Pin GPIO_PIN_4
@@ -77,12 +77,12 @@ void Error_Handler(void);
 #define RMII_RXD1_GPIO_Port GPIOC
 #define LD1_Pin GPIO_PIN_0
 #define LD1_GPIO_Port GPIOB
-#define EP_BUSY_Pin GPIO_PIN_12
-#define EP_BUSY_GPIO_Port GPIOF
-#define EP_DC_Pin GPIO_PIN_13
-#define EP_DC_GPIO_Port GPIOF
-#define EP_RST_Pin GPIO_PIN_9
-#define EP_RST_GPIO_Port GPIOE
+#define EPD_BUSY_Pin GPIO_PIN_12
+#define EPD_BUSY_GPIO_Port GPIOF
+#define EPD_DC_Pin GPIO_PIN_13
+#define EPD_DC_GPIO_Port GPIOF
+#define EPD_RST_Pin GPIO_PIN_9
+#define EPD_RST_GPIO_Port GPIOE
 #define RMII_TXD1_Pin GPIO_PIN_13
 #define RMII_TXD1_GPIO_Port GPIOB
 #define LD3_Pin GPIO_PIN_14
@@ -91,8 +91,8 @@ void Error_Handler(void);
 #define STLK_RX_GPIO_Port GPIOD
 #define STLK_TX_Pin GPIO_PIN_9
 #define STLK_TX_GPIO_Port GPIOD
-#define EP_CS_Pin GPIO_PIN_14
-#define EP_CS_GPIO_Port GPIOD
+#define EPD_CS_Pin GPIO_PIN_14
+#define EPD_CS_GPIO_Port GPIOD
 #define USB_PowerSwitchOn_Pin GPIO_PIN_6
 #define USB_PowerSwitchOn_GPIO_Port GPIOG
 #define USB_OverCurrent_Pin GPIO_PIN_7
@@ -117,8 +117,8 @@ void Error_Handler(void);
 #define RMII_TXD0_GPIO_Port GPIOG
 #define SWO_Pin GPIO_PIN_3
 #define SWO_GPIO_Port GPIOB
-#define EP_DIN_Pin GPIO_PIN_5
-#define EP_DIN_GPIO_Port GPIOB
+#define EPD_DIN_Pin GPIO_PIN_5
+#define EPD_DIN_GPIO_Port GPIOB
 #define LD2_Pin GPIO_PIN_7
 #define LD2_GPIO_Port GPIOB
 

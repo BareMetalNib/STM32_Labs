@@ -22,6 +22,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "EPD_2in9_V2.h"
 
 /* USER CODE END Includes */
 
@@ -86,6 +87,27 @@ static void MX_SPI1_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+static void EPD_RST() {
+  // HAL_GPIO_WritePin(EPD_RST_GPIO_Port, EPD_RST_Pin, GPIO_PIN_RESET);
+  GPIOE->BSRR = GPIO_BSRR_BS9;
+  HAL_Delay(10);
+  GPIOE->BSRR = GPIO_BSRR_BR9;
+  HAL_Delay(2);
+  GPIOE->BSRR = GPIO_BSRR_BS9;
+  HAL_Delay(10);
+  // HAL_GPIO_WritePin(EPD_RST_GPIO_Port, EPD_RST_Pin, GPIO_PIN_SET);
+}
+
+static int EPD_WAIT_BUSY(uint32_t timeout_ms) {
+  // SET means BUSY EPD_2IN9_V2_ReadBusy()
+  uint32_t start = HAL_GetTick();
+  while (HAL_GPIO_ReadPin(EPD_BUSY_GPIO_Port, EPD_BUSY_Pin) == GPIO_PIN_SET) 
+  {
+    if(HAL_GetTick() - start > timeout_ms)
+      return 1; // BUSY Timeout
+  }
+  return 0; // BUSY went low
+}
 
 /* USER CODE END 0 */
 
@@ -126,13 +148,21 @@ int main(void)
   MX_USB_OTG_FS_PCD_Init();
   MX_SPI1_Init();
   /* USER CODE BEGIN 2 */
-  GPIOD->BSRR = GPIO_BSRR_BR14;
-  GPIOE->BSRR = GPIO_BSRR_BR9;
-  GPIOF->BSRR = GPIO_BSRR_BR13;
+  // GPIOD->BSRR = GPIO_BSRR_BR14;
+  // GPIOE->BSRR = GPIO_BSRR_BR9;
+  // GPIOF->BSRR = GPIO_BSRR_BR13;
 
-  GPIOD->BSRR = GPIO_BSRR_BS14;
-  GPIOE->BSRR = GPIO_BSRR_BS9;
-  GPIOF->BSRR = GPIO_BSRR_BS13;
+  // GPIOD->BSRR = GPIO_BSRR_BS14;
+  // GPIOE->BSRR = GPIO_BSRR_BS9;
+  // GPIOF->BSRR = GPIO_BSRR_BS13;
+
+  /* First light: one half of the panel black, the other white, then sleep. */
+  static uint8_t image[EPD_2IN9_V2_WIDTH / 8 * EPD_2IN9_V2_HEIGHT]; /* 0 = black */
+  memset(&image[sizeof image / 2], 0xFF, sizeof image / 2);          /* 0xFF = white */
+  EPD_2IN9_V2_Init();
+  EPD_2IN9_V2_Display_Base(image);
+  EPD_2IN9_V2_Sleep();
+  HAL_GPIO_WritePin(LD2_GPIO_Port, LD2_Pin, GPIO_PIN_SET); /* blue LED: finished */
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -388,13 +418,13 @@ static void MX_GPIO_Init(void)
   HAL_GPIO_WritePin(GPIOB, LD1_Pin|LD3_Pin|LD2_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(EP_DC_GPIO_Port, EP_DC_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(EPD_DC_GPIO_Port, EPD_DC_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(EP_RST_GPIO_Port, EP_RST_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(EPD_RST_GPIO_Port, EPD_RST_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(EP_CS_GPIO_Port, EP_CS_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(EPD_CS_GPIO_Port, EPD_CS_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(USB_PowerSwitchOn_GPIO_Port, USB_PowerSwitchOn_Pin, GPIO_PIN_RESET);
@@ -412,32 +442,32 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
-  /*Configure GPIO pin : EP_BUSY_Pin */
-  GPIO_InitStruct.Pin = EP_BUSY_Pin;
+  /*Configure GPIO pin : EPD_BUSY_Pin */
+  GPIO_InitStruct.Pin = EPD_BUSY_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(EP_BUSY_GPIO_Port, &GPIO_InitStruct);
+  HAL_GPIO_Init(EPD_BUSY_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pin : EP_DC_Pin */
-  GPIO_InitStruct.Pin = EP_DC_Pin;
+  /*Configure GPIO pin : EPD_DC_Pin */
+  GPIO_InitStruct.Pin = EPD_DC_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(EP_DC_GPIO_Port, &GPIO_InitStruct);
+  HAL_GPIO_Init(EPD_DC_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pin : EP_RST_Pin */
-  GPIO_InitStruct.Pin = EP_RST_Pin;
+  /*Configure GPIO pin : EPD_RST_Pin */
+  GPIO_InitStruct.Pin = EPD_RST_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(EP_RST_GPIO_Port, &GPIO_InitStruct);
+  HAL_GPIO_Init(EPD_RST_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pin : EP_CS_Pin */
-  GPIO_InitStruct.Pin = EP_CS_Pin;
+  /*Configure GPIO pin : EPD_CS_Pin */
+  GPIO_InitStruct.Pin = EPD_CS_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(EP_CS_GPIO_Port, &GPIO_InitStruct);
+  HAL_GPIO_Init(EPD_CS_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pin : USB_PowerSwitchOn_Pin */
   GPIO_InitStruct.Pin = USB_PowerSwitchOn_Pin;
