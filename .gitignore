@@ -28,7 +28,6 @@ compile_commands.json
 
 # VS Code local caches (keep launch.json and tasks.json tracked!)
 .vscode/*
-!.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
