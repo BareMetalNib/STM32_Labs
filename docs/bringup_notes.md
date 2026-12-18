@@ -60,11 +60,11 @@ Tested with board powered off between wire moves
 ## Contention Analysis
 
 Data Sheet Limits:
-* [[DSF767ZI.pdf#page=108|p.108 Table 15: Current Characteristics]]
+* p.108 Table 15: Current Characteristics
 * IO Pins have a max of 25 mA
 
 Switch Resistance:
-* [[DSF767ZI.pdf#page=159|p.159 Table 67: Output Voltage Characteristics]]
+* p.159 Table 67: Output Voltage Characteristics
 *  V<sub>OL</sub>
 	* I<sub>IO</sub> = 20 mA
 		* 2.7 V ≤ V<sub>DD</sub> ≤ 3.6 V
@@ -99,7 +99,7 @@ Switch Resistance:
 		* Drop = 3.3 V - 2.97 V
 		* R = 3.3K Ω
 			* 0.33 V ÷ 100 µA
-	* [[2.9inch-e-paper-v2-specification.pdf#page=12|p.12 Table 3.2-1 DC Characteristics]]
+	* p.12 Table 3.2-1 DC Characteristics
 	* Case A (Nucleo High, display Low): at least ≈ 1 mA (3.3V ÷ (65 Ω + 3.3K Ω))
 	* Case B (Nucleo Low, display High): at least ≈ 1 mA (3.3V ÷ (65 Ω + 3.3K Ω))
 	* About 25 times below the Nucleo's 25 mA pin limit; the display's weaker switch limits the current
@@ -134,5 +134,5 @@ Switch Resistance:
 * #### Accidental Drain without Resistance
 	* Calculated the resistance of the switch in the GPIO to 65 Ω
 	* If continuity is formed between 3V3 through a High Pin to GND the resulting amperage of 50 mA exceeds the 25 mA limit
-		* [[DSF767ZI.pdf#page=159|p.159 Table 67: Output Voltage Characteristics]]
-		* [[DSF767ZI.pdf#page=108|p.108 Table 15: Current Characteristics]]
+		* p.159 Table 67: Output Voltage Characteristics
+		* p.108 Table 15: Current Characteristics

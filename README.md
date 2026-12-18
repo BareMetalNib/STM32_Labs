@@ -48,7 +48,7 @@ On reset the board draws a test pattern, puts the panel to sleep, and lights the
 
 ## Docs notes
 
-The notes link to datasheets and reference manuals with Obsidian-style links. Those PDFs are not in this repo. Page references name the document and page so you can find them yourself:
+The notes cite datasheets and reference manuals by document and page. The PDFs are not in this repo:
 
 - UM1974 (Nucleo-144 user manual)
 - RM0410 (STM32F76xxx reference manual)

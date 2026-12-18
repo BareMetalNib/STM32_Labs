@@ -6,9 +6,7 @@ Name: TXS0108E and the BUSY contention number
 
 # Task 1.5 Q4: TXS0108E and the BUSY contention number
 
-Part of [[ZeroWrite_Learning_Plan| ZeroWrite Task 1.5 Q4]]
-State tracked in [[ZeroWrite_Status| ZeroWrite Status]]
-Earlier notes: [[task_1.5_q1_spi_direction]], [[task_1.5_q2_PB5_MODER]], [[task_1.5_q3_rst_power]]
+Earlier notes: [task_1.5_q1_spi_direction](task_1.5_q1_spi_direction.md), [task_1.5_q2_PB5_MODER](task_1.5_q2_PB5_MODER.md), [task_1.5_q3_rst_power](task_1.5_q3_rst_power.md)
 
 Date: 12.02.26
 Branch: Lab.2_ePaper
@@ -20,11 +18,11 @@ Display connected? NO
 * Redo the BUSY contention estimate with the shifter in the path
 
 ## Sources
-* [[Pico-ePaper/Pico-ePaper-2.9.pdf#page=1|Pico-ePaper-2.9 schematic p.1: U1, P1, J2, BUSY and BUSY']]
-* [[Pico-ePaper/TXS0108E.pdf#page=4|TXS0108E p.4 Table 4-1 Pin Functions: pin 8 = A7, pin 13 = B7]]
-* [[Pico-ePaper/TXS0108E.pdf#page=6|TXS0108E p.6 Table 5.3 Recommended Operating Conditions: VCCA 1.4 to 3.6 V, VCCB 1.65 to 5.5 V, VCCA <= VCCB]]
-* [[Pico-ePaper/TXS0108E.pdf#page=18|TXS0108E p.18 section 7.3.5: pull-ups are 40 kOhm driving low, 4 kOhm driving high; off when OE is Low]]
-* [[ZeroWrite_Reference#Results verified on hardware]]: 65 Ohm Nucleo switch, 25 mA pin limit
+* Pico-ePaper-2.9 schematic p.1: U1, P1, J2, BUSY and BUSY'
+* TXS0108E p.4 Table 4-1 Pin Functions: pin 8 = A7, pin 13 = B7
+* TXS0108E p.6 Table 5.3 Recommended Operating Conditions: VCCA 1.4 to 3.6 V, VCCB 1.65 to 5.5 V, VCCA <= VCCB
+* TXS0108E p.18 section 7.3.5: pull-ups are 40 kOhm driving low, 4 kOhm driving high; off when OE is Low
+* Results verified on hardware: 65 Ohm Nucleo switch, 25 mA pin limit
 
 ## Prediction
 * The left side of U1 on the drawing is A and faces the Nucleo (wrong, see Surprise)

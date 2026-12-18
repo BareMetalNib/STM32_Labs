@@ -6,9 +6,7 @@ Name: Does RST gate panel power?
 
 # Task 1.5 Q3: Does RST gate panel power?
 
-Part of [[ZeroWrite_Learning_Plan| ZeroWrite Task 1.5 Q3]]
-State tracked in [[ZeroWrite_Status| ZeroWrite Status]]
-Earlier notes: [[task_1.5_q1_spi_direction]], [[task_1.5_q2_PB5_MODER]]
+Earlier notes: [task_1.5_q1_spi_direction](task_1.5_q1_spi_direction.md), [task_1.5_q2_PB5_MODER](task_1.5_q2_PB5_MODER.md)
 
 Date: 12.02.26
 Branch: Lab.2_ePaper
@@ -19,9 +17,9 @@ Display connected? NO
 * Decide how first contact waits after a reset
 
 ## Sources
-* [[Pico-ePaper/Pico-ePaper-2.9.pdf#page=1|Pico-ePaper-2.9 schematic p.1: Q31, Q32, R33 to R37]]
-* [[Pico-ePaper/AO3401.pdf#page=2|AO3401 p.2: V_GS(th) -0.5 / -0.9 / -1.3 V]]
-* Demo source `EPD_2in9_V2.c`: `EPD_2IN9_V2_Reset` (lines 107-115), `EPD[[AO3401.pdf#page=2|AO3401 datasheet p.2: V_GS(th) -0.5 / -0.9 / -1.3 V]]rong, see Surprise)
+* Pico-ePaper-2.9 schematic p.1: Q31, Q32, R33 to R37
+* AO3401 p.2: V_GS(th) -0.5 / -0.9 / -1.3 V
+* Demo source `EPD_2in9_V2.c`: `EPD_2IN9_V2_Reset` (lines 107-115)
 
 ## Observation
 * `RST` goes through R35 (1K) to the base of Q32 (S8050, NPN bipolar); Q32's emitter is on ground

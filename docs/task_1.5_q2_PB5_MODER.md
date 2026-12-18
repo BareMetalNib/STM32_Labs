@@ -6,8 +6,6 @@ Name: PB5 and GPIOB->MODER
 
 # Task 1.5 Q2: PB5 and GPIOB->MODER
 
-Part of [[ZeroWrite_Learning_Plan| ZeroWrite Task 1.5 Q2]]
-State tracked in [[ZeroWrite_Status| ZeroWrite Status]]
 
 Date: 12.01.26
 Branch: Lab.2_ePaper
@@ -18,8 +16,7 @@ Display connected? NO
 * Read GPIOB-MODER and compare with expected value
 
 ## Sources
-* [[ZeroWrite_Reference#Results verified on hardware]]
-* [[RM0410.pdf#page=231|RM0410 p.231 6.4.1 - GPIO Mode Register]]
+* RM0410 p.231 6.4.1 - GPIO Mode Register
 
 ## Prediction
 * `Base.IOC` has the correct pin

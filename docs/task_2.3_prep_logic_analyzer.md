@@ -6,8 +6,6 @@ Name: Logic analyzer check
 
 # Task 2.3 prep: Logic analyzer check
 
-Part of [[ZeroWrite_Learning_Plan| ZeroWrite Task 2.3]]
-State tracked in [[ZeroWrite_Status| ZeroWrite Status]]
 
 Date: 12.02.26
 Branch: Lab.2_ePaper

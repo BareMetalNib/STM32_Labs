@@ -37,6 +37,6 @@ BreadB: row number. Nucleo wire in column `a`, jumper `e` to `f` across the cent
 - [x] Display VCC goes to 3V3, not 5V
 	* Display has a VCC Max of 4 V
 
-[REF1]: [[F767ZI/UM1974.pdf#page=33]]
-[REF2]: [[F767ZI/UM1974.pdf#page=61]] 
-[REF3]: [[Pico-ePaper/2.9inch-e-paper-v2-specification.pdf#page=14]]
+* REF1: UM1974 p.33
+* REF2: UM1974 p.61
+* REF3: 2.9inch-e-paper-v2-specification p.14
