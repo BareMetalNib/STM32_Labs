@@ -23,6 +23,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "EPD_2in9_V2.h"
+#include <stdbool.h>
 
 /* USER CODE END Includes */
 
@@ -87,27 +88,6 @@ static void MX_SPI1_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-static void EPD_RST() {
-  // HAL_GPIO_WritePin(EPD_RST_GPIO_Port, EPD_RST_Pin, GPIO_PIN_RESET);
-  GPIOE->BSRR = GPIO_BSRR_BS9;
-  HAL_Delay(10);
-  GPIOE->BSRR = GPIO_BSRR_BR9;
-  HAL_Delay(2);
-  GPIOE->BSRR = GPIO_BSRR_BS9;
-  HAL_Delay(10);
-  // HAL_GPIO_WritePin(EPD_RST_GPIO_Port, EPD_RST_Pin, GPIO_PIN_SET);
-}
-
-static int EPD_WAIT_BUSY(uint32_t timeout_ms) {
-  // SET means BUSY EPD_2IN9_V2_ReadBusy()
-  uint32_t start = HAL_GetTick();
-  while (HAL_GPIO_ReadPin(EPD_BUSY_GPIO_Port, EPD_BUSY_Pin) == GPIO_PIN_SET) 
-  {
-    if(HAL_GetTick() - start > timeout_ms)
-      return 1; // BUSY Timeout
-  }
-  return 0; // BUSY went low
-}
 
 /* USER CODE END 0 */
 
@@ -148,27 +128,41 @@ int main(void)
   MX_USB_OTG_FS_PCD_Init();
   MX_SPI1_Init();
   /* USER CODE BEGIN 2 */
-  // GPIOD->BSRR = GPIO_BSRR_BR14;
-  // GPIOE->BSRR = GPIO_BSRR_BR9;
-  // GPIOF->BSRR = GPIO_BSRR_BR13;
+  bool btn_reset = true;
 
-  // GPIOD->BSRR = GPIO_BSRR_BS14;
-  // GPIOE->BSRR = GPIO_BSRR_BS9;
-  // GPIOF->BSRR = GPIO_BSRR_BS13;
-
-  /* First light: one half of the panel black, the other white, then sleep. */
   static uint8_t image[EPD_2IN9_V2_WIDTH / 8 * EPD_2IN9_V2_HEIGHT]; /* 0 = black */
-  memset(&image[sizeof image / 2], 0xFF, sizeof image / 2);          /* 0xFF = white */
+  memset(&image[0], 0xFF, sizeof image);          /* 0xFF = white */
+
+  uint16_t i;
+  for(i=0; i<296; i++){
+    memset(&image[i*16], ~0b01, 1);
+  }
+
+  memset(&image[16*148], 0x00, 128);
+
   EPD_2IN9_V2_Init();
   EPD_2IN9_V2_Display_Base(image);
   EPD_2IN9_V2_Sleep();
   HAL_GPIO_WritePin(LD2_GPIO_Port, LD2_Pin, GPIO_PIN_SET); /* blue LED: finished */
   /* USER CODE END 2 */
 
-  /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+    /* This doesn't have single click function. It will repeat if you hold it down */
+    if (HAL_GPIO_ReadPin(USER_Btn_GPIO_Port, USER_Btn_Pin) == 1 && btn_reset)
+    {
+      btn_reset = false;
+      HAL_GPIO_WritePin(LD1_GPIO_Port, LD1_Pin, GPIO_PIN_SET); /* green LED: button pressed */
+      EPD_2IN9_V2_Init();
+      EPD_2IN9_V2_Clear();
+      EPD_2IN9_V2_Sleep();
+      HAL_GPIO_WritePin(LD2_GPIO_Port, LD2_Pin, GPIO_PIN_RESET); /* blue LED: display reset */
+      HAL_GPIO_WritePin(LD1_GPIO_Port, LD1_Pin, GPIO_PIN_RESET); /* green LED: button released */
+    } else if (HAL_GPIO_ReadPin(USER_Btn_GPIO_Port, USER_Btn_Pin) == 0)
+    {
+      btn_reset = true;
+    }
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
