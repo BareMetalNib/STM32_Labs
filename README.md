@@ -1,8 +1,8 @@
 # STM32 Labs
 
-Bare-metal and HAL work on a NUCLEO-F767ZI. Current lab: driving a Waveshare Pico-ePaper 2.9" V2 (black/white) over SPI1.
+Hardware bring-up and bare-metal/HAL peripheral labs on the STM32F767ZI (ARM Cortex-M7). Current lab: driving a Waveshare Pico-ePaper 2.9" V2 (black/white) over SPI1.
 
-This is a learning repo. Expect work in progress.
+![NUCLEO-F767ZI wired to Waveshare 2.9" e-Paper displaying test pattern](docs/setup.jpg)
 
 ## Hardware
 
@@ -54,6 +54,11 @@ The notes cite datasheets and reference manuals by document and page. The PDFs a
 - RM0410 (STM32F76xxx reference manual)
 - STM32F767 datasheet
 - Waveshare 2.9 inch e-paper V2 specification
+
+## Roadmap
+
+- Replace HAL SPI and GPIO calls with register-level drivers (`SPI1`, `GPIOx->BSRR`) using RM0410.
+- Add non-blocking DMA transfers for the e-Paper frame buffer.
 
 ## Licenses
 
